@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Canal 3 Arroyito · Separador corto (4 s, 1920x1080, 25 fps).
+     render(t) dibuja el cuadro exacto del segundo t: se captura cuadro por cuadro con renderizar.js.
+     Sin grano ni ruido: el final queda limpio. -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#010a26}
+  svg{display:block}
+</style></head>
+<body>
+<svg id="v" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="46%" r="75%">
+      <stop offset="0" stop-color="#0d4be0"/><stop offset=".45" stop-color="#05267f"/><stop offset="1" stop-color="#010a26"/>
+    </radialGradient>
+    <linearGradient id="brillo" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clipLogo"></clipPath>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000820" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#fondo)"/>
+  <g id="arcos" fill="none" stroke-linecap="round"></g>
+  <g id="logo" filter="url(#sombra)"></g>
+  <g id="brilloG" clip-path="url(#clipLogo)"><rect id="banda" x="-400" y="0" width="260" height="1080" fill="url(#brillo)" transform="skewX(-20)"/></g>
+  <g id="barras"></g>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const tramo=(t,a,b)=>clamp((t-a)/(b-a));
+const outExpo=x=>x>=1?1:1-Math.pow(2,-10*x);
+const outCubic=x=>1-Math.pow(1-x,3);
+const inOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const outBack=(x,s=1.6)=>1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2);
+const inCubic=x=>x*x*x;
+
+window.armar=function(L){
+  const C=L.colores, X0=L.x0, Y0=L.y0, ESC=2.35;
+  const cx=960, cy=520;                       // centro del logo en pantalla
+  const logo=document.getElementById('logo'), clip=document.getElementById('clipLogo');
+  // grupo base: unidades del logo -> pantalla
+  const base=el('g',{transform:`translate(${cx-L.w*ESC/2} ${cy-L.h*ESC/2}) scale(${ESC}) translate(${-X0} ${-Y0})`},logo);
+  const baseClip=el('g',{transform:base.getAttribute('transform')},clip);
+  const piezas={};
+  const color={ala_arriba:C.azul, ala_medio:C.amarillo, ala_abajo:C.rojo, tres:C.blanco, hd:C.blanco, tv_canal3:C.blanco, arroyito:C.blanco};
+  for(const n of ['ala_abajo','ala_medio','ala_arriba','tres','hd','tv_canal3','arroyito']){
+    const g=el('g',{fill:color[n]},base);
+    L.piezas[n].forEach(d=>{el('path',{d},g); el('path',{d},baseClip)});
+    piezas[n]=g;
+  }
+  // arcos de fondo que repiten la curva del ala
+  const arcos=document.getElementById('arcos'), A=[];
+  [[520,'#2f6bff',.10,46],[700,'#ffffff',.05,26],[880,'#2f6bff',.07,60],[1060,'#ffffff',.035,18]].forEach(([r,c,o,w])=>{
+    const a=el('path',{d:`M ${-r} 0 A ${r} ${r} 0 0 1 ${r*Math.cos(.9)} ${-r*Math.sin(.9)}`,stroke:c,'stroke-opacity':o,'stroke-width':w},arcos); A.push(a)});
+  // barras tricolor de cortina (entrada y salida)
+  const barras=document.getElementById('barras'), B=[C.azul,C.amarillo,C.rojo].map(c=>el('rect',{x:-300,y:-300,width:900,height:1800,fill:c},barras));
+  const banda=document.getElementById('banda');
+  const PIV={x:800,y:482};                    // pivote de las alas (centro de la C), en unidades del logo
+
+  window.render=function(t){
+    // --- cortina de entrada (0 - 0,55 s) y de salida (3,45 - 4 s): barras diagonales tricolor
+    // entrada: azul, amarillo, rojo cruzan la pantalla; salida: rojo, amarillo y azul (arriba) la cubren entera
+    const salida=t>=2, orden=salida?[2,1,0]:[0,1,2];
+    orden.forEach(i=>barras.appendChild(B[i]));
+    B.forEach((b,i)=>{
+      if(!salida){ const e=inOut(tramo(t,i*.06,.42+i*.06)); b.setAttribute('width',900);
+        b.setAttribute('transform',`translate(${-1300+e*3600} 0) skewX(-18)`); b.style.display=(e>0&&e<1)?'':'none'; }
+      else { const k=2-i, e=inOut(tramo(t,3.4+k*.07,3.86+k*.07)); b.setAttribute('width',3000);
+        b.setAttribute('transform',`translate(${-3600+e*3300} 0) skewX(-18)`); b.style.display=e>0?'':'none'; }
+    });
+    // último cuadro: azul pleno limpio (para cortar o encadenar)
+    // --- arcos de fondo: giran lento
+    A.forEach((a,i)=>a.setAttribute('transform',`translate(${960-180} ${560+40}) rotate(${-40+t*(6+i*3)*(i%2?-1:1)+i*35})`));
+    // --- alas: giran desde atrás alrededor del centro de la C, una tras otra
+    [['ala_arriba',.25],['ala_medio',.37],['ala_abajo',.49]].forEach(([n,t0])=>{
+      const e=outExpo(tramo(t,t0,t0+.75)), g=piezas[n];
+      const ang=(1-e)*(-150), s=.4+.6*e;
+      g.setAttribute('transform',`translate(${PIV.x} ${PIV.y}) rotate(${ang}) scale(${s}) translate(${-PIV.x} ${-PIV.y})`);
+      g.style.opacity=clamp(e*3);
+    });
+    // --- el 3: golpe con rebote
+    { const e=tramo(t,.62,1.12), s=e<=0?0:outBack(e,2.2), g=piezas.tres;
+      const ox=850,oy=541; g.setAttribute('transform',`translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`); g.style.opacity=clamp(e*4); }
+    // --- HD
+    { const e=tramo(t,1.0,1.35), s=e<=0?0:outBack(e,2.6), g=piezas.hd, ox=913, oy=492;
+      g.setAttribute('transform',`translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`); g.style.opacity=clamp(e*4); }
+    // --- Tv Canal 3 sube; ARROYITO se cierra el tracking
+    { const e=outCubic(tramo(t,1.15,1.7)); piezas.tv_canal3.setAttribute('transform',`translate(0 ${(1-e)*18})`); piezas.tv_canal3.style.opacity=e; }
+    { const e=outCubic(tramo(t,1.35,1.95)), g=piezas.arroyito; g.style.opacity=e;
+      g.querySelectorAll('path').forEach((p,i,arr)=>{const k=(i-(arr.length-1)/2)*(1-e)*6; p.setAttribute('transform',`translate(${k} 0)`)}); }
+    // --- leve acercamiento continuo del logo entero (no queda quieto)
+    { const s=1+.035*inOut(tramo(t,.6,3.4)); logo.setAttribute('transform',`translate(960 520) scale(${s}) translate(-960 -520)`);
+      clip.firstChild.setAttribute('transform',`translate(960 520) scale(${s}) translate(-960 -520) `+base.getAttribute('transform')); }
+    // --- barrido de brillo sobre el logo
+    { const e=inOut(tramo(t,1.85,2.65)); banda.setAttribute('x',-500+e*2400); document.getElementById('brilloG').style.opacity=e>0&&e<1?1:0; }
+  };
+  window.render(0);
+};
+</script>
+</body></html>
