@@ -1,0 +1,4 @@
+*.log
+.trabajo/
+__pycache__/
+*-fotograma-*.jpg
