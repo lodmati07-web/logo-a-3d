@@ -1,0 +1,13 @@
+# Herramientas externas de logo-a-3d (las lee setup/instalar_herramientas.sh)
+# nombre                 repositorio                                         commit probado (03-12-2026)                necesita
+mcp-for-blender          https://github.com/ahujasid/mcp-for-blender         b66b87183782b2474d2ef74ab137420c4aadc4ed     blender
+lemo-opuscar             https://github.com/lemomo-ai/lemo-opuscar           439b98af08b04400f8fd8a8dd19cd773c0c96532     -
+claude-animated-shorts   https://github.com/mromidev/claude-animated-shorts  e3b817b6afc6cd413466d43f11ba31209e034bbf     -
+pixelfx                  https://github.com/patch-gg/pixelfx                 5294518ce7c72e48b6100a744596e0acf57f2826     -
+react-three-rapier       https://github.com/pmndrs/react-three-rapier        ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98     -
+huashu-motion            https://github.com/alchaincyf/huashu-motion         f4f38bfe295a3f768753857be9236cc3277c7dad     -
+rea-video                https://github.com/JuneYaooo/rea-video              601e82b76234690de3101fcf8d43d01956cea1e3     -
+hyperframes              https://github.com/heygen-com/hyperframes           fe8714d291b134846eeba9fb48b25395e8de1ba1     -
+earshot                  https://github.com/Leonxlnx/earshot                 7a7f7c5c70d4a763a1eca4b3666af7c77e313f97     -
+Wan2.2                   https://github.com/Wan-Video/Wan2.2                 1ea34ff48f87168174e12956e200b1d908b1c5ff     gpu
+LTX-Video                https://github.com/Lightricks/LTX-Video             50f0aef1297574a4b29acbdb874e3a363a6d5f2e     gpu

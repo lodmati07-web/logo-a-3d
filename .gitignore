@@ -2,3 +2,6 @@
 .trabajo/
 __pycache__/
 *-fotograma-*.jpg
+
+# herramientas externas clonadas por setup/instalar_herramientas.sh
+herramientas/externas/
