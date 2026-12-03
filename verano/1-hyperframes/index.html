@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Canal 3 Arroyito · "Verano en el 3" · HyperFrames · 8 s · 1920x1080 · 25 fps
+     Compases de la música (118 bpm): 0 · 2.03 · 4.07 · 6.10 s. Golpe del logo en 6.10, final limpio. -->
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url(assets/Montserrat-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "Montserrat"; src: url(assets/Montserrat-Italic-latin.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+      :root {
+        --azul3: #005aff; --turquesa: #00c2c7; --sol: #ffd21a; --naranja: #ff8a1f;
+        --coral: #ff4d3d; --arena: #fff1d6; --noche: #04163f; --blanco: #ffffff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--azul3); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .capa { position: absolute; inset: 0; }
+      #cielo { background: linear-gradient(180deg, #0a49d8 0%, var(--azul3) 55%, #3f8bff 100%); }
+      #sol { position: absolute; left: 960px; top: 1180px; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%;
+             background: radial-gradient(circle at 50% 50%, #fff6a8 0%, var(--sol) 45%, var(--naranja) 100%); }
+      #rayos { position: absolute; left: 960px; top: 540px; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0;
+               background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.10) 0deg 9deg, rgba(255,255,255,0) 9deg 18deg); }
+      .palabra { position: absolute; left: 0; right: 0; text-align: center; color: var(--blanco); font-weight: 900; font-style: italic;
+                 letter-spacing: -0.02em; line-height: 1; }
+      #verano { top: 170px; font-size: 330px; text-shadow: 0 18px 0 rgba(4,22,63,.25); }
+      #verano span { display: inline-block; }
+      #ola1, #ola2 { position: absolute; left: -200px; width: 2320px; height: 1400px; }
+      #enel { top: 250px; font-size: 150px; color: var(--noche); font-style: normal; letter-spacing: .08em; }
+      #tres { top: 360px; font-size: 520px; color: var(--blanco); text-shadow: 0 22px 0 rgba(4,22,63,.25); }
+      #franjas { position: absolute; left: 960px; top: 540px; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; border-radius: 50%;
+                 background: repeating-conic-gradient(from 0deg, var(--coral) 0deg 22.5deg, var(--arena) 22.5deg 45deg); }
+      #bajada { top: 455px; font-size: 120px; color: var(--noche); font-style: normal; }
+      #bajada small i { display: inline-block; font-style: normal; }
+      #bajada small { display: block; font-size: 52px; font-weight: 500; letter-spacing: .5em; margin-top: 24px; margin-left: .5em; }
+      #final { background: radial-gradient(circle at 50% 46%, #2f74ff 0%, var(--azul3) 40%, #0039b8 100%); }
+      #solFinal { position: absolute; left: 960px; top: 500px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+                  background: radial-gradient(circle, rgba(255,210,26,.55) 0%, rgba(255,210,26,.18) 45%, rgba(255,210,26,0) 70%); }
+      #logo { position: absolute; left: 960px; top: 520px; width: 560px; margin-left: -280px; margin-top: -341px; }
+      #pie { position: absolute; left: 0; right: 0; top: 960px; text-align: center; color: var(--blanco); font-weight: 800; font-size: 40px; letter-spacing: .35em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <!-- escena 1: sale el sol, VERANO -->
+      <div id="e1" class="clip capa" data-start="0" data-duration="2.6" data-track-index="0">
+        <div id="cielo" class="capa"></div>
+        <div id="rayos"></div>
+        <div id="sol"></div>
+        <div id="verano" class="palabra"><span>V</span><span>E</span><span>R</span><span>A</span><span>N</span><span>O</span></div>
+      </div>
+      <!-- escena 2: la ola tapa y aparece EN EL 3 -->
+      <div id="e2" class="clip capa" data-start="1.75" data-duration="2.75" data-track-index="1">
+        <svg id="ola1" viewBox="0 0 2320 1400" preserveAspectRatio="none" style="top:1080px">
+          <path id="olaPath1" fill="#fff1d6" d="" />
+        </svg>
+        <svg id="ola2" viewBox="0 0 2320 1400" preserveAspectRatio="none" style="top:1080px">
+          <path id="olaPath2" fill="#00c2c7" d="" />
+        </svg>
+        <div id="enel" class="palabra">EN EL</div>
+        <div id="tres" class="palabra">3</div>
+      </div>
+      <!-- escena 3: sombrilla girando, nombre del canal -->
+      <div id="e3" class="clip capa" data-start="3.85" data-duration="2.6" data-track-index="2">
+        <div id="franjas"></div>
+        <div id="bajada" class="palabra"><span id="b1">Tv Canal 3</span><small id="b2"><i>A</i><i>R</i><i>R</i><i>O</i><i>Y</i><i>I</i><i>T</i><i>O</i></small></div>
+      </div>
+      <!-- escena 4: el logo, limpio -->
+      <div id="e4" class="clip capa" data-start="6.0" data-duration="2" data-track-index="3">
+        <div id="final" class="capa"></div>
+        <div id="solFinal"></div>
+        <img id="logo" src="assets/canal3_isologotipo_tricolor_sobre_azul.svg" alt="Tv Canal 3 Arroyito" />
+      </div>
+
+      <!-- sonido: música común + efectos de earshot -->
+      <audio id="m" src="assets/musica.wav" data-start="0" data-duration="8" data-volume="0.75"></audio>
+      <audio id="a1" src="assets/olas.wav" data-start="0" data-duration="3" data-volume="0.35" data-fade-out="1"></audio>
+      <audio id="a2" src="assets/whoosh.wav" data-start="1.85" data-duration="0.4" data-volume="0.9"></audio>
+      <audio id="a3" src="assets/splash.wav" data-start="2.03" data-duration="0.57" data-volume="0.8"></audio>
+      <audio id="a4" src="assets/pop.wav" data-start="2.55" data-duration="0.27" data-volume="0.9"></audio>
+      <audio id="a5" src="assets/whoosh.wav" data-start="3.95" data-duration="0.4" data-volume="0.9"></audio>
+      <audio id="a6" src="assets/whoosh.wav" data-start="5.95" data-duration="0.4" data-volume="0.8"></audio>
+      <audio id="a7" src="assets/golpe.wav" data-start="6.10" data-duration="0.45" data-volume="1"></audio>
+      <audio id="a8" src="assets/brillo.wav" data-start="6.35" data-duration="0.98" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const B = 60 / 118;            // un tiempo
+      const tl = gsap.timeline({ paused: true });
+
+      // forma de ola (determinista): onda senoidal con 2 armónicos
+      function ola(fase, amp) {
+        let d = "M 0 120";
+        for (let x = 0; x <= 2320; x += 40) {
+          const y = 120 + amp * Math.sin(x / 260 + fase) + amp * 0.4 * Math.sin(x / 97 + fase * 1.7);
+          d += " L " + x + " " + y.toFixed(1);
+        }
+        return d + " L 2320 1400 L 0 1400 Z";
+      }
+      const o1 = { f: 0 }, o2 = { f: 1 };
+      const pinta = () => {
+        document.getElementById("olaPath1").setAttribute("d", ola(o1.f, 46));
+        document.getElementById("olaPath2").setAttribute("d", ola(o2.f, 38));
+      };
+      pinta();
+
+      // ---- escena 1
+      tl.fromTo("#sol", { y: 0, scale: 0.8 }, { y: -420, scale: 1, duration: 1.4, ease: "expo.out" }, 0);
+      tl.fromTo("#rayos", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 25, duration: 2.6, ease: "none" }, 0.2);
+      tl.fromTo("#verano span", { yPercent: 120, scale: 0.4, opacity: 0 },
+        { yPercent: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.4)", stagger: B / 2 }, 0.15);
+      tl.to("#verano", { scale: 1.08, duration: 1.8, ease: "none" }, 0.6);
+
+      // ---- escena 2: dos olas suben y tapan; EN EL 3 en el compás 2
+      tl.to(o1, { f: 6, duration: 2.75, ease: "none", onUpdate: pinta }, 1.75);
+      tl.to(o2, { f: -5, duration: 2.75, ease: "none", onUpdate: pinta }, 1.75);
+      tl.fromTo("#ola1", { y: 0 }, { y: -1260, duration: 0.5, ease: "power3.inOut" }, 1.75);
+      tl.fromTo("#ola2", { y: 0 }, { y: -1260, duration: 0.5, ease: "power3.inOut" }, 1.9);
+      tl.fromTo("#enel", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 2.1);
+      tl.fromTo("#tres", { scale: 2.6, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 2.03 + B);
+      tl.to("#tres", { scale: 1.12, duration: 1.1, ease: "none" }, 2.95);
+
+      // ---- escena 3: entra la sombrilla desde un punto, gira; nombre
+      tl.fromTo("#franjas", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "power3.out" }, 3.85);
+      tl.to("#franjas", { rotation: 60, duration: 2.15, ease: "none" }, 4.3);
+      tl.fromTo("#b1", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 4.07);
+      tl.fromTo("#b2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 4.07 + B);
+      gsap.utils.toArray("#b2 i").forEach((el, i, a) => tl.fromTo(el, { x: (i - (a.length - 1) / 2) * 40 }, { x: 0, duration: 0.6, ease: "power3.out" }, 4.07 + B));
+      tl.fromTo("#bajada", { scale: 1 }, { scale: 1.06, duration: 2, ease: "none" }, 4.07);
+
+      // ---- escena 4: el sol se cierra en un círculo que revela el logo (golpe en 6.10)
+      tl.fromTo("#e4", { clipPath: "circle(0% at 50% 48%)" }, { clipPath: "circle(80% at 50% 48%)", duration: 0.35, ease: "power3.in" }, 6.0);
+      tl.fromTo("#logo", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 6.1);
+      tl.fromTo("#solFinal", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power2.out" }, 6.1);
+      tl.to("#logo", { scale: 1.03, duration: 1.4, ease: "sine.inOut" }, 6.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

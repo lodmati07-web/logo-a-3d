@@ -2,3 +2,9 @@
 .trabajo/
 __pycache__/
 *-fotograma-*.jpg
+node_modules/
+herramientas/externas/
+.hyperframes/
+verano/**/out/
+verano/**/dist/
+verano/comun/musica/bright-step.mp3

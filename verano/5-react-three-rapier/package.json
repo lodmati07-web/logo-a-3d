@@ -1,0 +1,1 @@
+{"name":"canal3-verano-rapier","private":true,"type":"module","scripts":{"build":"esbuild src/main.jsx --bundle --format=esm --outfile=dist/escena.js --loader:.js=jsx --jsx=automatic --minify"},"dependencies":{"@react-three/fiber":"^9.0.4","@react-three/rapier":"^2.2.0","esbuild":"^0.24.0","react":"^19.0.0","react-dom":"^19.0.0","three":"^0.172.0"}}

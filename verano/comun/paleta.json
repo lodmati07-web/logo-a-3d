@@ -1,0 +1,19 @@
+{
+  "nombre": "Verano en el 3",
+  "uso": "paleta común de las 6 piezas de verano (máx. 8 s, 1920x1080, 25 fps)",
+  "colores": {
+    "azul3":    "#005AFF",
+    "turquesa": "#00C2C7",
+    "sol":      "#FFD21A",
+    "amarillo3":"#FFF000",
+    "naranja":  "#FF8A1F",
+    "coral":    "#FF4D3D",
+    "rojo3":    "#FF0613",
+    "arena":    "#FFF1D6",
+    "noche":    "#04163F",
+    "blanco":   "#FFFFFF"
+  },
+  "fuente": "Montserrat (900 títulos, 500 bajadas) · comun/fuentes",
+  "textos": ["VERANO EN EL 3", "Tv Canal 3 · Arroyito", "YA VOLVEMOS"],
+  "reglas": ["sin grano ni ruido, sobre todo al final", "el logo siempre limpio y entero en el último segundo", "cielo azul del canal + sol + agua turquesa + arena"]
+}

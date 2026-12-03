@@ -13,10 +13,10 @@ P = {'tv_canal3': paths[0:8], 'arroyito': paths[8:16], 'tres': [paths[16]], 'hd'
 X0, Y0 = 721, 420  # esquina del logo en la página
 COL = {'azul': '#005AFF', 'rojo': '#FF0613', 'amarillo': '#FFF000', 'blanco': '#FFFFFF'}
 TRI = {'ala_arriba': COL['azul'], 'ala_medio': COL['amarillo'], 'ala_abajo': COL['rojo']}  # como la versión de la esfera
-def g(nombre, fill):
-    return f'<g id="{nombre}" fill="{fill}">' + ''.join(f'<path d="{d}"/>' for d in P[nombre]) + '</g>'
-def svg(nombres, w, h, fills):
-    cuerpo = ''.join(g(n, fills(n)) for n in nombres)
+def g(nombre, fill, trazo=''):
+    return f'<g id="{nombre}" fill="{fill}"{trazo}>' + ''.join(f'<path d="{d}"/>' for d in P[nombre]) + '</g>'
+def svg(nombres, w, h, fills, trazos=lambda n: ''):
+    cuerpo = ''.join(g(n, fills(n), trazos(n)) for n in nombres)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w*4}" height="{h*4}">'
             f'<g transform="translate({-X0+2} {-Y0+2})">{cuerpo}</g></svg>\n')
 ISO = ['ala_abajo', 'ala_medio', 'ala_arriba', 'tres', 'hd']
@@ -28,6 +28,11 @@ for fondo, tres in (('fondo_oscuro', COL['blanco']), ('fondo_claro', COL['azul']
     f = lambda n: TRI.get(n, tres)
     (out / f'canal3_isotipo_tricolor_{fondo}.svg').write_text(svg(ISO, 216, 184, f))
     (out / f'canal3_isologotipo_tricolor_{fondo}.svg').write_text(svg(TODO, 224, 273, f))
+# sobre fondo azul: alas con filete blanco (como la versión de la esfera del PDF) para que el ala azul se despegue
+filete = lambda n: ' stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"' if n.startswith('ala') else ''
+f = lambda n: TRI.get(n, COL['blanco'])
+(out / 'canal3_isotipo_tricolor_sobre_azul.svg').write_text(svg(ISO, 216, 184, f, filete))
+(out / 'canal3_isologotipo_tricolor_sobre_azul.svg').write_text(svg(TODO, 224, 273, f, filete))
 # piezas sueltas para animar (coordenadas en unidades del logo, origen arriba-izquierda)
 (out / 'piezas.json').write_text(json.dumps({'x0': X0 - 2, 'y0': Y0 - 2, 'w': 224, 'h': 273, 'colores': COL, 'tricolor': TRI,
                                              'piezas': P}, indent=1))
