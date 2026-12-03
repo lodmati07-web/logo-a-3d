@@ -8,3 +8,5 @@ herramientas/externas/
 verano/**/out/
 verano/**/dist/
 verano/comun/musica/bright-step.mp3
+verano/7-blender/salida/
+*.blend1
